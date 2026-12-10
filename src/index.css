@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-950 text-slate-200 antialiased;
+    font-feature-settings: 'tnum' 1;
+  }
+  h1, h2, h3, h4 {
+    @apply tracking-tight text-slate-100;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-navy-700/60 bg-navy-900/70 backdrop-blur;
+  }
+  .panel-header {
+    @apply flex items-center justify-between border-b border-navy-700/60 px-4 py-3;
+  }
+  .stat-value {
+    @apply font-semibold tabular-nums text-slate-50;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-cyan-500 text-navy-950 hover:bg-cyan-400;
+  }
+  .btn-ghost {
+    @apply btn border border-navy-600 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300;
+  }
+  .btn-danger {
+    @apply btn border border-red-500/40 text-red-300 hover:bg-red-500/10;
+  }
+  .btn-success {
+    @apply btn border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10;
+  }
+  .table-th {
+    @apply px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+  }
+  .table-td {
+    @apply px-3 py-2 text-sm text-slate-300;
+  }
+}
+
+/* Leaflet dark theme */
+.leaflet-container {
+  background: #0b1220 !important;
+  font-family: inherit;
+}
+.leaflet-tile {
+  filter: brightness(0.65) hue-rotate(160deg) saturate(0.7) contrast(1.05);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #101b2e;
+  color: #e2e8f0;
+  border: 1px solid #23324d;
+}
+.leaflet-control-zoom a {
+  background: #101b2e !important;
+  color: #e2e8f0 !important;
+  border-color: #23324d !important;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #23324d; border-radius: 4px; }
